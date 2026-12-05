@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const skills = [
+  { category: '前端', items: ['React', 'Vue', 'TypeScript', 'Next.js', 'Astro', 'Tailwind CSS'] },
+  { category: '后端', items: ['Java', 'Spring Boot', 'Node.js', 'Python', 'MySQL', 'Redis'] },
+  { category: 'AI', items: ['OpenAI', 'Claude Code', 'CodeX', 'WorkBuddy', 'Trea', 'Fine-tuning'] },
+  { category: '工具', items: ['Docker', 'K8s', 'AWS', 'CI/CD', 'Vercel'] }
+];
+
+const projects = [
+  {
+    title: '沃尔玛 - 前端开发',
+    description: '以 AI 智能体为核心交互入口，实现从人找货到对话即购的范式升级',
+    tags: ['微信小程序', 'Skyline', 'AI 智能体', '大模型'],
+    metrics: '1小时极速达，对话即购',
+    link: '/projects/walmart-mini-program',
+    iconKey: 'shopping'
+  },
+  {
+    title: '知鸟 AI 招才平台 - 前端开发',
+    description: '面向企业 HR 的 AI 智能招聘管理系统，将 AI 能力深度融入招聘全流程',
+    tags: ['React', '微前端', 'AG-UI', 'AI 产品化'],
+    metrics: 'AI 评估可视化，流式面试对话',
+    link: '/projects/zhi-niao-ai-recruit',
+    iconKey: 'target'
+  },
+  {
+    title: '商家营销系统 - 全栈开发',
+    description: '面向商家的前后端营销管理系统，涵盖账号、营销、门店等核心模块',
+    tags: ['Spring Boot', 'Vue', 'MySQL', '微服务'],
+    metrics: '微服务架构，MinIO 存储',
+    link: '/projects/merchant-marketing-system',
+    iconKey: 'store'
+  }
+];
+
+const iconMap = {
+  store: '🏪', graduation: '🎓', building: '🏢', target: '🎯',
+  shopping: '🛍️', robot: '🤖', chart: '📊', rocket: '🚀', cart: '🛒'
+};
+---
+
+<Layout title="首页 - 前端工程师 | AI 应用开发者">
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-4xl mx-auto text-center animate-fade-in">
+      <div class="inline-block mb-6 px-4 py-2 rounded-full glass-card text-sm text-indigo-400">
+        <span class="inline-block w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+        开放合作机会
+      </div>
+
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+        <span class="text-white">王家辉</span>
+        <br />
+        <span class="gradient-text">8 年前端工程师 · AI 应用开发</span>
+      </h1>
+
+      <p class="text-xl text-gray-400 mb-6 max-w-2xl mx-auto leading-relaxed">
+        沃尔玛小程序 · 商汤智慧城市 · 知鸟 AI 项目经验
+        <br />
+        擅长 AI 智能体前端落地，从 0 到 1 交付过对话式购物、AI 招聘等产品
+      </p>
+
+      <p class="text-base text-gray-500 mb-12 max-w-2xl mx-auto">
+        React / Vue / 微信小程序 / Spring Boot · 微前端 · AG-UI · Function Calling
+      </p>
+
+      <div class="flex gap-4 justify-center">
+        <a href="/projects" class="glow-button px-8 py-4 rounded-lg font-medium text-white">
+          查看项目
+        </a>
+        <a href="/contact" class="glass-card px-8 py-4 rounded-lg font-medium text-white hover:text-indigo-400">
+          联系我
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-4 text-center">
+        <span class="gradient-text">技术栈</span>
+      </h2>
+      <p class="text-gray-400 text-center mb-16">持续学习，追求工程卓越</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {skills.map((skill, index) => (
+          <div class="glass-card rounded-xl p-6 animate-slide-up" style={`animation-delay: ${index * 0.1}s`}>
+            <h3 class="text-lg font-semibold text-indigo-400 mb-4">{skill.category}</h3>
+            <div class="space-y-2">
+              {skill.items.map((item) => (
+                <div class="skill-tag px-3 py-2 rounded-lg text-sm text-gray-300">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-4 text-center">
+        <span class="gradient-text">精选项目</span>
+      </h2>
+      <p class="text-gray-400 text-center mb-16">从想法到产品，端到端交付</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project, index) => (
+          <a
+            href={project.link}
+            class="glass-card rounded-xl overflow-hidden group animate-slide-up"
+            style={`animation-delay: ${index * 0.15}s`}
+          >
+            <div class="h-48 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/0 to-purple-600/0 group-hover:from-indigo-600/20 group-hover:to-purple-600/20 transition-all duration-500"></div>
+              <span class="text-6xl opacity-20 group-hover:opacity-40 transition-opacity">
+                {iconMap[project.iconKey]}
+              </span>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-white group-hover:text-indigo-400 transition-colors">
+                {project.title}
+              </h3>
+              <p class="text-gray-400 text-sm mb-4">{project.description}</p>
+
+              <div class="mb-4 px-3 py-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
+                <div class="text-xs text-indigo-400 font-mono">{project.metrics}</div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/projects" class="inline-block glass-card px-6 py-3 rounded-lg text-indigo-400 hover:text-white transition-colors">
+          查看全部项目 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-16">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-center">
+        <span class="gradient-text">我能做什么</span>
+      </h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-3">💼</div>
+          <h3 class="text-lg font-bold text-white mb-2">全职 / 远程工作</h3>
+          <p class="text-gray-400 text-sm">8 年前端开发经验，熟悉互联网和软件开发全流程。正在寻找前端工程师、AI 应用开发相关的招聘机会，支持远程办公。</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-3">🤝</div>
+          <h3 class="text-lg font-bold text-white mb-2">项目接单 / 外包合作</h3>
+          <p class="text-gray-400 text-sm">承接 Web 应用、小程序、App 前端开发项目。擅长 React、Vue、微信小程序，可独立完成前后端开发，提供技术咨询和架构设计服务。</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-3">🤖</div>
+          <h3 class="text-lg font-bold text-white mb-2">AI 应用开发合作</h3>
+          <p class="text-gray-400 text-sm">专注 AI 智能体、大模型应用落地。从对话式购物到 AI 招聘系统，有完整的 AI 产品化经验。欢迎互联网和软件领域的 AI 合作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-6xl mx-auto glass-card rounded-2xl p-12 text-center">
+      <h2 class="text-3xl font-bold mb-4">
+        <span class="gradient-text">有想法？聊聊</span>
+      </h2>
+      <p class="text-gray-400 mb-8">
+        无论是全职机会、技术咨询还是开源合作，欢迎交流
+      </p>
+      <a href="/contact" class="glow-button inline-block px-8 py-4 rounded-lg font-medium text-white">
+        开始对话
+      </a>
+    </div>
+  </section>
+</Layout>
+
+

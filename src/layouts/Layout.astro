@@ -1,0 +1,171 @@
+
+
+
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = siteConfig.title, image = '/og-image.png' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const currentPath = Astro.url.pathname;
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteConfig.keywords} />
+    <meta name="author" content={siteConfig.name} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+
+    <title>{title}</title>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": siteConfig.name,
+      "url": canonicalURL,
+      "jobTitle": siteConfig.structuredData.jobTitle,
+      "sameAs": siteConfig.structuredData.sameAs
+    })} />
+
+    <script set:html={`
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?${siteConfig.baiduAnalyticsId}";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    `} />
+  </head>
+  <body class="antialiased">
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card border-0 border-b border-white/10" style="backdrop-filter: blur(20px);">
+      <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold gradient-text shrink-0">
+          {siteConfig.name}
+        </a>
+
+        <ul class="hidden md:flex gap-8">
+          {siteConfig.navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'text-sm font-medium transition-colors duration-300',
+                  currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                    ? 'text-indigo-400'
+                    : 'text-gray-400 hover:text-white'
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button id="menu-btn" class="md:hidden text-gray-400 hover:text-white p-2" onclick="window.toggleMenu()" aria-label="菜单">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </nav>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10">
+        <ul class="px-6 py-4 space-y-3">
+          {siteConfig.navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'block text-base font-medium py-2 transition-colors duration-300',
+                  currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                    ? 'text-indigo-400'
+                    : 'text-gray-400 hover:text-white'
+                ]}
+                onclick="window.closeMenu()"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <script>
+      window.toggleMenu = function() {
+        const menu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+        menu.classList.toggle('hidden');
+        openIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      };
+      window.closeMenu = function() {
+        const menu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      };
+    </script>
+
+    <main class="pt-20 min-h-screen">
+      <slot />
+    </main>
+
+    <footer class="border-t border-white/10 py-12">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-gray-500 text-sm">&copy; {currentYear} {siteConfig.name}. 保留所有权利。</p>
+          <div class="flex gap-6">
+            {siteConfig.socialLinks.map((link) => (
+              <a
+                href={link.href}
+                class="text-gray-500 hover:text-indigo-400 transition-colors text-sm"
+                target={link.href.startsWith('mailto') ? undefined : '_blank'}
+                rel={link.href.startsWith('mailto') ? undefined : 'noopener'}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
+

@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const timeline = [
+  {
+    year: '2023 - 至今',
+    title: '前端工程师',
+    company: '深圳市商汤科技有限公司',
+    description: '负责智慧园区后台管理系统及 AI 招聘平台前端开发，主导 AI 能力产品化落地',
+    tech: ['React', 'TypeScript', '微前端', 'AG-UI', 'Zustand']
+  },
+  {
+    year: '2021 - 2023',
+    title: '前端工程师',
+    company: '后园互联网信息服务有限公司',
+    description: '主导沃尔玛小程序 AI 智能体购物功能开发，实现对话式购物闭环',
+    tech: ['微信小程序', 'Skyline', 'AI 智能体', 'Function Calling', 'LBS']
+  },
+  {
+    year: '2018 - 2020',
+    title: '前端工程师',
+    company: '前锦网络信息技术有限公司',
+    description: '负责校园招聘 H5 及商家营销系统前后端开发',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Spring Boot', 'Vue', 'MySQL']
+  }
+];
+
+const education = [
+  {
+    year: '2015 - 2018',
+    school: '黄冈职业技术学院',
+    degree: '专科',
+    major: '计算机应用'
+  }
+];
+
+const aiSkills = [
+  { name: 'AI 智能体开发', level: 90, description: '意图识别、多轮对话、Function Calling，落地沃尔玛对话式购物' },
+  { name: 'AI 产品化落地', level: 85, description: 'AG-UI 协议、流式响应、AI 评估结果可视化，落地知鸟 AI 招才平台' },
+  { name: 'LLM API 集成', level: 85, description: 'OpenAI / Claude API 接入，大模型能力与业务系统对接' },
+  { name: 'Prompt Engineering', level: 80, description: '提示词设计与优化，沉淀可复用的业务编排经验' },
+  { name: 'AI 辅助研发', level: 90, description: 'Claude Code / CodeBuddy 深度使用，沉淀 .claude/skills 指令包' }
+];
+---
+
+<Layout title="关于我 - 前端工程师 | AI 应用开发者">
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-5xl font-bold mb-6 text-center">
+        <span class="gradient-text">关于我</span>
+      </h1>
+      <p class="text-xl text-gray-400 text-center mb-16">
+        用代码解决问题，用 AI 创造价值
+      </p>
+
+      <div class="glass-card rounded-2xl p-8 mb-12">
+        <p class="text-gray-300 leading-relaxed mb-4">
+          我是王家辉，一名前端开发工程师，专注于 Web 开发和 AI 应用（8 年开发经验）。
+        </p>
+        <p class="text-gray-300 leading-relaxed mb-4">
+          熟练使用 Claude Code、CodeBuddy 等 AI Agent 工具辅助日常开发，能对 AI 生成的代码做审查与验证，识别类型漏洞、边界场景缺失等问题后再合入，在保证代码质量的前提下提升开发效率。
+        </p>
+         <p class="text-gray-300 leading-relaxed mb-4">
+          具备 PC / H5 / Hybrid / App / 小程序多端开发经验，熟悉跨平台架构与端间差异处理，能根据业务场景做端选型与适配。
+        </p>
+         <p class="text-gray-300 leading-relaxed mb-4">
+          掌握 Vue / React / Express / Koa2 / SpringBoot / MySQL，具备前后端协作与独立交付能力，能顺畅对接后端接口设计与联调。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">
+        <span class="gradient-text">工作经历</span>
+      </h2>
+
+      <div class="relative">
+        <div class="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500 to-purple-500"></div>
+
+        <div class="space-y-12">
+          {timeline.map((item, index) => (
+            <div class="relative pl-20 animate-slide-up" style={`animation-delay: ${index * 0.15}s`}>
+              <div class="absolute left-0 w-16 h-16 rounded-full glass-card flex items-center justify-center border-2 border-indigo-500/50">
+                <span class="text-xs font-mono text-indigo-400">{item.year.split(' ')[0]}</span>
+              </div>
+
+              <div class="glass-card rounded-xl p-6">
+                <div class="text-sm text-indigo-400 mb-2">{item.year}</div>
+                <h3 class="text-xl font-bold text-white mb-1">{item.title}</h3>
+                <div class="text-gray-400 mb-4">{item.company}</div>
+                <p class="text-gray-300 mb-4">{item.description}</p>
+                <div class="flex flex-wrap gap-2">
+                  {item.tech.map((t) => (
+                    <span class="text-xs bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded border border-indigo-500/20">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">
+        <span class="gradient-text">教育背景</span>
+      </h2>
+
+      <div class="relative">
+        <div class="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500 to-purple-500"></div>
+
+        <div class="space-y-12">
+          {education.map((item, index) => (
+            <div class="relative pl-20 animate-slide-up" style={`animation-delay: ${index * 0.15}s`}>
+              <div class="absolute left-0 w-16 h-16 rounded-full glass-card flex items-center justify-center border-2 border-indigo-500/50">
+                <span class="text-xs font-mono text-indigo-400">{item.year.split(' ')[0]}</span>
+              </div>
+
+              <div class="glass-card rounded-xl p-6">
+                <div class="text-sm text-indigo-400 mb-2">{item.year}</div>
+                <h3 class="text-xl font-bold text-white mb-1">{item.school}</h3>
+                <div class="text-gray-400 mb-2">{item.degree} · {item.major}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">
+        <span class="gradient-text">AI 能力</span>
+      </h2>
+
+      <div class="space-y-6">
+        {aiSkills.map((skill, index) => (
+          <div class="glass-card rounded-xl p-6 animate-slide-up" style={`animation-delay: ${index * 0.1}s`}>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-white">{skill.name}</h3>
+              <span class="text-indigo-400 font-mono text-sm">{skill.level}%</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">{skill.description}</p>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-1000"
+                style={`width: ${skill.level}%`}
+              ></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">
+        <span class="gradient-text">技术理念</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold text-white mb-3">性能优先</h3>
+          <p class="text-gray-400 text-sm">
+            用户体验从性能开始。首屏加载 &lt; 1s，交互响应 &lt; 100ms。
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-4">🎯</div>
+          <h3 class="text-xl font-bold text-white mb-3">简洁设计</h3>
+          <p class="text-gray-400 text-sm">
+            代码如诗，少即是多。避免过度设计，追求优雅实现。
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-4">🔒</div>
+          <h3 class="text-xl font-bold text-white mb-3">安全可靠</h3>
+          <p class="text-gray-400 text-sm">
+            安全不是功能，是底线。遵循最佳实践，防御性编程。
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-3xl mb-4">🚀</div>
+          <h3 class="text-xl font-bold text-white mb-3">持续交付</h3>
+          <p class="text-gray-400 text-sm">
+            自动化一切。CI/CD、测试、部署，让发布像呼吸一样自然。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+

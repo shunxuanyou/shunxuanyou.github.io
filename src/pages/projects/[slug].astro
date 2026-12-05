@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { projects } from '../../data/projects';
+
+export async function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: project
+  }));
+}
+
+const { title, description, tags, iconKey, metrics, screenshots, content } = Astro.props;
+
+const iconMap = {
+  store: '🏪', graduation: '🎓', building: '🏢', target: '🎯',
+  shopping: '🛍️', robot: '🤖', chart: '📊', rocket: '🚀', cart: '🛒'
+};
+---
+
+<Layout title={`${title} - 项目`} description={description}>
+  <article class="container mx-auto px-6 py-24">
+    <div class="max-w-4xl mx-auto">
+      <a href="/projects" class="inline-block text-indigo-400 hover:text-indigo-300 mb-8 transition-colors">
+        ← 返回所有项目
+      </a>
+
+      <div class="glass-card rounded-2xl overflow-hidden mb-12 animate-fade-in">
+        <div class="h-64 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
+          <span class="text-9xl opacity-40">{iconMap[iconKey]}</span>
+        </div>
+
+        <div class="p-8">
+          <h1 class="text-4xl font-bold mb-4 text-white">{title}</h1>
+          <p class="text-xl text-gray-400 mb-8">{description}</p>
+
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            {Object.entries(metrics).map(([key, value]) => (
+              <div class="bg-white/5 rounded-xl p-4 text-center border border-white/10">
+                <div class="text-xs text-gray-500 mb-2 uppercase">{key}</div>
+                <div class="text-lg font-mono text-indigo-400 font-bold">{value}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span class="text-sm bg-indigo-500/10 text-indigo-400 px-4 py-2 rounded-full border border-indigo-500/20">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {content && (
+        <div class="glass-card rounded-2xl p-8 prose prose-invert max-w-none mb-12">
+          <div set:html={content} />
+        </div>
+      )}
+
+      <div class="glass-card rounded-2xl p-8 mb-12">
+        <h2 class="text-2xl font-bold mb-6 text-white">项目截图</h2>
+        {screenshots && screenshots.length > 0 ? (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {screenshots.map((src) => (
+              <img src={src} alt={`${title} 截图`} class="rounded-lg border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer" />
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-12 text-gray-500">
+            <div class="text-5xl mb-4 opacity-30">📷</div>
+            <p>暂无截图</p>
+          </div>
+        )}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/contact" class="glow-button inline-block px-8 py-4 rounded-lg font-medium text-white">
+          对这类项目感兴趣？聊聊合作
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #e9ecef;
+  }
+
+  .prose :global(p) {
+    color: #adb5bd;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .prose :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+
+  .prose :global(li) {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #adb5bd;
+  }
+
+  .prose :global(li::before) {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #667eea;
+  }
+
+  .prose :global(strong) {
+    color: #e9ecef;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,10 @@
+import { defineConfig } from 'astro/config';
+import tailwind from '@astrojs/tailwind';
+
+export default defineConfig({
+  site: 'https://shunxuanyou.github.io',
+  base: '/',
+  integrations: [
+    tailwind(),
+  ],
+});

@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/site';
+
+const contacts = [
+  { label: '邮箱', value: 'shunxuan_you@qq.com', link: 'mailto:shunxuan_you@qq.com', icon: '📧' },
+  { label: 'GitHub', value: 'github.com/shunxuanyou', link: 'https://github.com/shunxuanyou', icon: '💻' },
+  { label: '微信公众号', value: '有选择的记录员若颖', link: null, icon: '📱', qrcode: '/qrcode-wechat-official.svg', qrcodeTip: '扫码关注微信公众号' },
+  { label: '微信', value: '16675546271', link: null, icon: '💬', qrcode: '/qrcode-wechat.svg', qrcodeTip: '微信扫码添加好友' }
+];
+
+const opportunities = [
+  { title: '全职工作', description: '寻找有挑战性的前端或 AI 开发岗位' },
+  { title: '技术咨询', description: 'AI 应用架构设计、技术选型咨询' },
+  { title: '项目接单', description: 'Web 应用、小程序、App 前端开发' },
+  { title: '自由职业', description: '短期项目合作，远程办公' }
+];
+---
+
+<Layout title="联系 - 前端工程师 | AI 应用开发者">
+  <section class="container mx-auto px-6 py-24">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-5xl font-bold mb-6 text-center">
+        <span class="gradient-text">开始对话</span>
+      </h1>
+      <p class="text-xl text-gray-400 text-center mb-16">
+        无论是工作机会、技术咨询还是项目合作，欢迎联系
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-16">
+        {contacts.map((contact, index) => (
+          <div
+            class:list={[
+              'glass-card rounded-xl p-6 animate-slide-up',
+            ]}
+            style={`animation-delay: ${index * 0.1}s`}
+          >
+            <div class="flex items-start gap-4">
+              <div class="text-4xl">{contact.icon}</div>
+              <div class="flex-1">
+                <div class="text-sm text-gray-500 mb-2">{contact.label}</div>
+                {contact.link ? (
+                  <a
+                    href={contact.link}
+                    class="text-lg text-white hover:text-indigo-400 transition-colors break-all"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {contact.value}
+                  </a>
+                ) : (
+                  <div class="text-lg text-white break-all">{contact.value}</div>
+                )}
+                {contact.qrcode && (
+                  <div class="text-xs text-indigo-400 mt-2 cursor-pointer hover:text-indigo-300 transition-colors inline-block" onclick={`window.showQrcode('${contact.qrcode}', '${contact.qrcodeTip}')`}>点击查看二维码 →</div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 mb-16">
+        <h2 class="text-3xl font-bold mb-8 text-center">
+          <span class="gradient-text">合作机会</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          {opportunities.map((opp, index) => (
+            <div
+              class="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-indigo-500/50 transition-all animate-slide-up"
+              style={`animation-delay: ${index * 0.1}s`}
+            >
+              <h3 class="text-xl font-bold text-white mb-3">{opp.title}</h3>
+              <p class="text-gray-400 text-sm">{opp.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 text-center">
+        <h2 class="text-2xl font-bold mb-4">
+          <span class="gradient-text">期待与你交流</span>
+        </h2>
+        <p class="text-gray-400 mb-8">
+          通常会在 24 小时内回复，期待听到你的想法
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="mailto:shunxuan_you@qq.com"
+            class="glow-button inline-block px-8 py-4 rounded-lg font-medium text-white"
+          >
+            发送邮件
+          </a>
+          {siteConfig.resumeUrl && (
+            <a
+              href={siteConfig.resumeUrl}
+              download
+              class="glass-card inline-block px-8 py-4 rounded-lg font-medium text-indigo-400 hover:text-white transition-colors"
+            >
+              下载简历
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="qrcode-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);" onclick="window.hideQrcode()">
+    <div class="glass-card rounded-2xl p-8 max-w-sm w-full text-center" onclick="event.stopPropagation()">
+      <img id="qrcode-img" src="" alt="二维码" class="w-64 h-64 mx-auto mb-4 rounded-lg bg-white" />
+      <p id="qrcode-tip" class="text-gray-300 text-sm mb-4"></p>
+      <button onclick="window.hideQrcode()" class="text-indigo-400 hover:text-white transition-colors text-sm">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    window.showQrcode = function(src, tip) {
+      const modal = document.getElementById('qrcode-modal');
+      const img = document.getElementById('qrcode-img');
+      const tipEl = document.getElementById('qrcode-tip');
+      img.src = src;
+      tipEl.textContent = tip;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+    window.hideQrcode = function() {
+      const modal = document.getElementById('qrcode-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') window.hideQrcode();
+    });
+  </script>
+</Layout>

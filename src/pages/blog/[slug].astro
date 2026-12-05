@@ -1,0 +1,144 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { blogPosts } from '../../data/blog';
+
+export async function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: post
+  }));
+}
+
+const { title, description, date, tags, readTime, content, seriesOrder } = Astro.props;
+
+const currentIndex = blogPosts.findIndex((p) => p.slug === Astro.props.slug);
+const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
+const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
+---
+
+<Layout title={`${title} - 博客`} description={description}>
+  <article class="container mx-auto px-6 py-24">
+    <div class="max-w-3xl mx-auto">
+      <a href="/blog" class="inline-block text-indigo-400 hover:text-indigo-300 mb-8 transition-colors">
+        ← 返回博客列表
+      </a>
+
+      <header class="mb-12 animate-fade-in">
+        <div class="text-sm text-indigo-400 font-mono mb-3">系列第 {seriesOrder} 篇</div>
+        <h1 class="text-4xl font-bold mb-6 text-white leading-tight">{title}</h1>
+
+        <div class="flex items-center gap-4 text-gray-500 mb-8">
+          <span>{date}</span>
+          <span>·</span>
+          <span>{readTime} 阅读</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span class="text-sm bg-indigo-500/10 text-indigo-400 px-4 py-2 rounded-full border border-indigo-500/20">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </header>
+
+      <div class="glass-card rounded-2xl p-8 prose prose-invert max-w-none animate-slide-up">
+        <div set:html={content} />
+      </div>
+
+      <nav class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {prevPost ? (
+          <a href={`/blog/${prevPost.slug}`} class="glass-card rounded-xl p-6 block group hover:border-indigo-500/50 transition-all">
+            <div class="text-xs text-gray-500 mb-2">上一篇</div>
+            <div class="text-indigo-400 group-hover:text-white transition-colors font-medium">{prevPost.title}</div>
+          </a>
+        ) : <div></div>}
+        {nextPost ? (
+          <a href={`/blog/${nextPost.slug}`} class="glass-card rounded-xl p-6 block group hover:border-indigo-500/50 transition-all text-right">
+            <div class="text-xs text-gray-500 mb-2">下一篇</div>
+            <div class="text-indigo-400 group-hover:text-white transition-colors font-medium">{nextPost.title}</div>
+          </a>
+        ) : <div></div>}
+      </nav>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #e9ecef;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #e9ecef;
+  }
+
+  .prose :global(p) {
+    color: #adb5bd;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .prose :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+
+  .prose :global(li) {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #adb5bd;
+  }
+
+  .prose :global(li::before) {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #667eea;
+  }
+
+  .prose :global(strong) {
+    color: #e9ecef;
+    font-weight: 600;
+  }
+
+  .prose :global(blockquote) {
+    border-left: 3px solid #667eea;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    color: #9ca3af;
+    font-style: italic;
+  }
+
+  .prose :global(pre) {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .prose :global(code) {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.875rem;
+    color: #c4b5fd;
+  }
+
+  .prose :global(p code) {
+    background: rgba(99, 102, 241, 0.15);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+  }
+</style>
